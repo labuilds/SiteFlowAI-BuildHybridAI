@@ -869,10 +869,8 @@ public struct VoiceSnagCaptureSheet: View {
             userEditedTranscript = ""
             speechService.transcript = ""
             parsedPreview = nil
-            do {
-                try speechService.startTranscribing()
-            } catch {
-                print("Speech error: \(error)")
+            Task {
+                _ = await speechService.startTranscribingChecked()
             }
         }
     }

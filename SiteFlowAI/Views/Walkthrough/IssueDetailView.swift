@@ -38,6 +38,7 @@ public struct IssueDetailView: View {
     @State private var isFillingFromPhoto: Bool = false
     @State private var voicePromptMessage: String = ""
     @State private var showingVoiceBanner: Bool = false
+    @State private var showingPermissionAlert: Bool = false
     @State private var showTranscriptEditor: Bool = false
     @State private var isKeyboardVisible: Bool = false
     
@@ -644,6 +645,16 @@ public struct IssueDetailView: View {
             .sheet(isPresented: $showingIssueSettings) {
                 IssueSettingsSheet()
             }
+            .alert("Microphone & Speech Access Needed", isPresented: $showingPermissionAlert) {
+                Button("Open Settings") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        UIApplication.shared.open(url)
+                    }
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text(speechService.errorMessage ?? "Allow Microphone and Speech Recognition in Settings to use voice dictation.")
+            }
             .sheet(isPresented: $showingImagePicker) {
                 ImagePicker(sourceType: imagePickerSource) { img in
                     if photoDataList.count < 4, let compressed = img.jpegData(compressionQuality: 0.8) {
@@ -737,20 +748,24 @@ public struct IssueDetailView: View {
                         locationHint: location.isEmpty ? nil : location
                     )
                     await MainActor.run {
-                        applyParsedDefect(parsed, overwriteComments: false)
+                        applyParsedDefect(parsed, overwriteComments: true)
                     }
                 }
             }
         } else {
-            // Start listening
-            do {
-                try speechService.startTranscribing()
-                isDictating = true
-                voicePromptMessage = "Listening... Speak defect, trade, & location."
-                showingVoiceBanner = true
-            } catch {
-                voicePromptMessage = "Microphone error: \(error.localizedDescription)"
-                showingVoiceBanner = true
+            // Request permissions just-in-time and only enter Stop state if recording actually starts
+            Task {
+                let started = await speechService.startTranscribingChecked()
+                await MainActor.run {
+                    if started {
+                        isDictating = true
+                        voicePromptMessage = "Listening... Speak defect, trade, & location."
+                        showingVoiceBanner = true
+                    } else {
+                        isDictating = false
+                        showingPermissionAlert = true
+                    }
+                }
             }
         }
     }

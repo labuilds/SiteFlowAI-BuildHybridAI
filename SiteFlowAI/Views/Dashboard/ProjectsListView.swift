@@ -73,22 +73,78 @@ public struct ProjectsListView: View {
                         
                         // 3. Grouped Projects List
                         if filteredSessions.isEmpty {
-                            VStack(spacing: 16) {
-                                Image(systemName: "folder.badge.plus")
-                                    .font(.system(size: 46))
-                                    .foregroundColor(Color.adaptiveTextSecondary(isDark: isDark).opacity(0.4))
-                                
-                                Text("No Projects Found")
-                                    .font(.system(size: 17, weight: .bold))
-                                    .foregroundColor(Color.adaptiveTextPrimary(isDark: isDark))
-                                
-                                Text("Tap the + button to start your first site audit project.")
-                                    .font(.system(size: 14))
-                                    .foregroundColor(Color.adaptiveTextSecondary(isDark: isDark))
-                                    .multilineTextAlignment(.center)
+                            if searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                                VStack(spacing: 22) {
+                                    ZStack {
+                                        Circle()
+                                            .fill(Color.safetyAmber.opacity(isDark ? 0.16 : 0.12))
+                                            .frame(width: 76, height: 76)
+                                        Image(systemName: "folder.badge.plus")
+                                            .font(.system(size: 32, weight: .semibold))
+                                            .foregroundColor(isDark ? Color.safetyAmberBright : Color.safetyAmber)
+                                    }
+                                    
+                                    VStack(spacing: 6) {
+                                        Text("Start your first site inspection")
+                                            .font(.system(size: 20, weight: .bold))
+                                            .foregroundColor(Color.adaptiveTextPrimary(isDark: isDark))
+                                        
+                                        Text("Turn voice notes and site photos into a finished PDF report—even offline.")
+                                            .font(.system(size: 14))
+                                            .foregroundColor(Color.adaptiveTextSecondary(isDark: isDark))
+                                            .multilineTextAlignment(.center)
+                                            .padding(.horizontal, 12)
+                                    }
+                                    
+                                    Button(action: {
+                                        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                                        newProjectTitle = ""
+                                        newProjectLocation = ""
+                                        showingNewProjectModal = true
+                                    }) {
+                                        HStack(spacing: 8) {
+                                            Image(systemName: "plus")
+                                                .font(.system(size: 15, weight: .bold))
+                                            Text("Create First Project")
+                                                .font(.system(size: 15, weight: .bold))
+                                        }
+                                        .foregroundColor(.white)
+                                        .padding(.horizontal, 24)
+                                        .padding(.vertical, 14)
+                                        .background(isDark ? Color.safetyAmber : Color.primaryNavy)
+                                        .clipShape(Capsule())
+                                    }
+                                    .buttonStyle(.plain)
+                                    
+                                    HStack(spacing: 10) {
+                                        emptyFeaturePillar(icon: "mic.fill", title: "1. Speak & Snap", subtitle: "Works offline", color: .safetyAmber, isDark: isDark)
+                                        Image(systemName: "chevron.right")
+                                            .font(.system(size: 11, weight: .bold))
+                                            .foregroundColor(Color.adaptiveTextSecondary(isDark: isDark).opacity(0.4))
+                                            .padding(.bottom, 22)
+                                        emptyFeaturePillar(icon: "sparkles", title: "2. AI Organizes", subtitle: "Issues & photos", color: .statusBlue, isDark: isDark)
+                                        Image(systemName: "chevron.right")
+                                            .font(.system(size: 11, weight: .bold))
+                                            .foregroundColor(Color.adaptiveTextSecondary(isDark: isDark).opacity(0.4))
+                                            .padding(.bottom, 22)
+                                        emptyFeaturePillar(icon: "doc.richtext", title: "3. Export PDF", subtitle: "Ready to send", color: .statusGreen, isDark: isDark)
+                                    }
+                                    .padding(.top, 8)
+                                }
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 44)
+                            } else {
+                                VStack(spacing: 12) {
+                                    Image(systemName: "magnifyingglass")
+                                        .font(.system(size: 34))
+                                        .foregroundColor(Color.adaptiveTextSecondary(isDark: isDark).opacity(0.45))
+                                    Text("No matching projects")
+                                        .font(.system(size: 16, weight: .bold))
+                                        .foregroundColor(Color.adaptiveTextPrimary(isDark: isDark))
+                                }
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 60)
                             }
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 60)
                         } else {
                             ForEach(groupedSessions, id: \.0) { monthSection, sessions in
                                 VStack(alignment: .leading, spacing: 10) {
@@ -234,6 +290,31 @@ public struct ProjectsListView: View {
                 Label("Delete Project", systemImage: "trash")
             }
         }
+    }
+    
+    private func emptyFeaturePillar(icon: String, title: String, subtitle: String, color: Color, isDark: Bool) -> some View {
+        VStack(spacing: 6) {
+            Circle()
+                .fill(color.opacity(isDark ? 0.16 : 0.12))
+                .frame(width: 40, height: 40)
+                .overlay(
+                    Image(systemName: icon)
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundColor(color)
+                )
+            Text(title)
+                .font(.system(size: 11.5, weight: .bold))
+                .foregroundColor(Color.adaptiveTextPrimary(isDark: isDark))
+                .multilineTextAlignment(.center)
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
+            Text(subtitle)
+                .font(.system(size: 10.5))
+                .foregroundColor(Color.adaptiveTextSecondary(isDark: isDark))
+                .multilineTextAlignment(.center)
+                .lineLimit(1)
+        }
+        .frame(maxWidth: .infinity)
     }
     
     // MARK: - New Project Sheet

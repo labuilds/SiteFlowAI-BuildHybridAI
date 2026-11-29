@@ -33,7 +33,6 @@ struct SiteFlowAIApp: App {
             FirebaseApp.configure()
         }
         #endif
-        SpeechRecognitionService.shared.requestAuthorization()
     }
     
     var body: some Scene {

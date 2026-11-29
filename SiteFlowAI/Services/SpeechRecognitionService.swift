@@ -36,6 +36,44 @@ public class SpeechRecognitionService: ObservableObject {
         }
     }
     
+    /// Requests Speech Recognition and Microphone permissions sequentially; returns true only if both are granted.
+    public func ensurePermissions() async -> Bool {
+        var speechStatus = SFSpeechRecognizer.authorizationStatus()
+        if speechStatus == .notDetermined {
+            speechStatus = await withCheckedContinuation { continuation in
+                SFSpeechRecognizer.requestAuthorization { status in
+                    continuation.resume(returning: status)
+                }
+            }
+        }
+        guard speechStatus == .authorized else {
+            self.isAvailable = false
+            self.errorMessage = "Speech recognition permission is required. Enable it in Settings."
+            return false
+        }
+        self.isAvailable = true
+        
+        let micGranted: Bool
+        let currentMic = AVAudioApplication.shared.recordPermission
+        if currentMic == .undetermined {
+            micGranted = await AVAudioApplication.requestRecordPermission()
+        } else {
+            micGranted = (currentMic == .granted)
+        }
+        guard micGranted else {
+            self.errorMessage = "Microphone permission is required. Enable it in Settings."
+            return false
+        }
+        return true
+    }
+    
+    public func startTranscribingChecked(preservingTranscript: Bool = false) async -> Bool {
+        guard !isRecording else { return true }
+        guard await ensurePermissions() else { return false }
+        startRecording(preservingTranscript: preservingTranscript)
+        return isRecording
+    }
+    
     public func startRecording(preservingTranscript: Bool = false) {
         guard !isRecording else { return }
         
