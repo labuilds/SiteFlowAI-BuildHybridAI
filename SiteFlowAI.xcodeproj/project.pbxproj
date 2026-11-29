@@ -1,0 +1,696 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00AEDF247740C075273385F4 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 766931A57448248C91C16281 /* SettingsView.swift */; };
+		06B4FD64B5AA2C792211F434 /* ProjectsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E05BEA41441A57B3FAF1D70C /* ProjectsListView.swift */; };
+		12E2384BF8CF9B320F62DFE8 /* ProjectDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DF600A3396AF546394C31D4 /* ProjectDetailView.swift */; };
+		14A10CC2837887119AA33061 /* WalkthroughView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9238697C01F6C66B022FD794 /* WalkthroughView.swift */; };
+		15C5E0706A9F93EDD24F7491 /* ProjectPreviewTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BB5B90DD53C6105A1CE8592 /* ProjectPreviewTab.swift */; };
+		1E87CAAEA1150CA92B019DC5 /* MasterReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED247D9AF97E04BFAE07677 /* MasterReportView.swift */; };
+		1F94228ECBE08403B2081050 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 13F41263D8DFC597D721AD6A /* FirebaseCrashlytics */; };
+		253A839635EDA1EAB49590DF /* GoogleService-Info.plist.example in Resources */ = {isa = PBXBuildFile; fileRef = 92F4347896EA0A01FB8E4F55 /* GoogleService-Info.plist.example */; };
+		2A6F00D1A4E318597F21CEEB /* ProjectShareTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B73A311642128316F11DBC4 /* ProjectShareTab.swift */; };
+		3376BE5666401834A891C0BA /* ProjectIssuesTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BDFA184758961B0B5716AE0 /* ProjectIssuesTab.swift */; };
+		3746DA5D679B348346829552 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EF44D47EF554C8480C047D8B /* Assets.xcassets */; };
+		3954195B7F1839F200A415BD /* DefectItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E844D515C9D523AA1C3FAC9 /* DefectItem.swift */; };
+		3AD5C262994A1B9A4F33F49E /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 9F28CE0E6915060F5F94F70F /* FirebaseAuth */; };
+		4062F9683CF8B7416FA7C966 /* FirebaseAILogic in Frameworks */ = {isa = PBXBuildFile; productRef = DD12D095AC5B2528287E9FAA /* FirebaseAILogic */; };
+		447AC4E03FD6640C9CDED4E0 /* SignaturePadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F657D7675EF9C78DABCF77 /* SignaturePadView.swift */; };
+		49038641C8AA0A23D60F9438 /* LiveAudioWaveformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7956A8371CB3C8F725563AD8 /* LiveAudioWaveformView.swift */; };
+		5521CEE68FB686FE7C24B3C5 /* GlassModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82053133F3684A5C16470847 /* GlassModifier.swift */; };
+		617AA51C2391911A74EC3449 /* CloudSyncView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8374AFFDB379B8AAA657CA /* CloudSyncView.swift */; };
+		73940C160E9948C480F16976 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 38DA2095CB39066DAD362F93 /* GoogleService-Info.plist */; };
+		78E14DC87A6C77AF682B69F2 /* MainAppTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 538A254CC32662661D1BCE7C /* MainAppTabBar.swift */; };
+		7DB03D8FAD7C4AD1EE122339 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = 9ABCC9D1617EC26D41AA6C88 /* FirebaseAppCheck */; };
+		81B32D445E47C25E301CD709 /* HybridAIManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4024A92077FA43362FA20863 /* HybridAIManager.swift */; };
+		81B583C2D8DCC0E49F8174EF /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C67B3160D8764E83B5AEE8CA /* DashboardView.swift */; };
+		85A149E317616CA7AAA20B50 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3597142C8B67A4ADA1D3756 /* OnboardingView.swift */; };
+		889BB29B995E73FB2D7A8D1B /* TelemetryStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67BDA8F46EAB8ADA4DB05F0F /* TelemetryStats.swift */; };
+		94424A59A96DB494D069E845 /* PDFExportHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BC2F9FCD1239329F55A6F11 /* PDFExportHelper.swift */; };
+		9D191B90F1097AB3A1AA92EB /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 7AF567864CCB8839C3F905B3 /* FirebaseCore */; };
+		A00FAEA3C4688008A8112C2D /* FloatingNavbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A20BFCCBAD650B9DBBCC26 /* FloatingNavbar.swift */; };
+		A04487F8B710E102BA080569 /* PhotoAnnotationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04DDE3D518098548860BF5D7 /* PhotoAnnotationView.swift */; };
+		A591A3DE3B26F2E98C7E7216 /* InspectionSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0AD471DE3AA4D6CF5818A3 /* InspectionSession.swift */; };
+		B18C2891963787D281C2A736 /* SpeechRecognitionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E486AF93C8DFF9BA279145B5 /* SpeechRecognitionService.swift */; };
+		BA139A48092F4C3344813F50 /* ShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D94EDEB0C87A446CACF41393 /* ShareSheet.swift */; };
+		C454E4C58A0542EE0A3FDE72 /* ShareSheetPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA32499866FC30D03E363DFE /* ShareSheetPresenter.swift */; };
+		C4743BE2C24124365E7A4C56 /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4D9137A7B900ADD021CEA32 /* ThemeManager.swift */; };
+		CBC9DE90B80CD435D96908A2 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 287BC92E2D8B088516778F04 /* FirebaseFirestore */; };
+		CF3FE2D00A6D76F0D3902FA1 /* CanvasGaugeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48DD5E25C3B193EE03CDDE20 /* CanvasGaugeView.swift */; };
+		D6CF4246A6F7608ECAE564E0 /* AppNavigationState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 472DBA02C2E51312DAC1F5DB /* AppNavigationState.swift */; };
+		E00BAF1711A204515417D24C /* SiteFlowAIApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 134AA0E995565BCDDF202E12 /* SiteFlowAIApp.swift */; };
+		E4ADF7C5FFE2AEA00B3A6A28 /* TelemetryHUDView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42BA738A5C3AA3336AE40379 /* TelemetryHUDView.swift */; };
+		E90F42D3FFCA84C3B24FE5DD /* FirestoreSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83BF0750729523AD91072384 /* FirestoreSyncService.swift */; };
+		EF03E70015AB9512E1BEEE9D /* CanvasRadarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D5D95B179185713B5D9461 /* CanvasRadarView.swift */; };
+		F1A0DC3C65C404060B920C13 /* ProjectGeneralTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = F63191238C677ADB5B89838B /* ProjectGeneralTab.swift */; };
+		F30FE274860E65BD548FDFC2 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = C165726D225C893922027237 /* ImagePicker.swift */; };
+		F8529C1C7F4A6FBFD06AE6D7 /* IssueDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55450B4F4FAEE661A452980C /* IssueDetailView.swift */; };
+		F86F329A6D92D7BF28EAF5F1 /* DefectCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F75D1A3648E2F672A1314AC /* DefectCardView.swift */; };
+		FE4E1FD1FE7151848D112DF5 /* ExportDataHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39D9EDF784CD01652920800E /* ExportDataHelper.swift */; };
+		FFB4D9784A0427365E216A34 /* CaptureDefectSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 620994A06C1135F71A71C376 /* CaptureDefectSheet.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		04DDE3D518098548860BF5D7 /* PhotoAnnotationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoAnnotationView.swift; sourceTree = "<group>"; };
+		134AA0E995565BCDDF202E12 /* SiteFlowAIApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteFlowAIApp.swift; sourceTree = "<group>"; };
+		18F657D7675EF9C78DABCF77 /* SignaturePadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignaturePadView.swift; sourceTree = "<group>"; };
+		1C0AD471DE3AA4D6CF5818A3 /* InspectionSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InspectionSession.swift; sourceTree = "<group>"; };
+		2C020A7956E4512AE7B55E9C /* SiteFlowAI.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SiteFlowAI.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		38DA2095CB39066DAD362F93 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		39D9EDF784CD01652920800E /* ExportDataHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportDataHelper.swift; sourceTree = "<group>"; };
+		3B96E73EE976F1542F506ED6 /* SiteFlowAI.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SiteFlowAI.entitlements; sourceTree = "<group>"; };
+		3BC2F9FCD1239329F55A6F11 /* PDFExportHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFExportHelper.swift; sourceTree = "<group>"; };
+		4024A92077FA43362FA20863 /* HybridAIManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HybridAIManager.swift; sourceTree = "<group>"; };
+		42BA738A5C3AA3336AE40379 /* TelemetryHUDView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryHUDView.swift; sourceTree = "<group>"; };
+		472DBA02C2E51312DAC1F5DB /* AppNavigationState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNavigationState.swift; sourceTree = "<group>"; };
+		48DD5E25C3B193EE03CDDE20 /* CanvasGaugeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasGaugeView.swift; sourceTree = "<group>"; };
+		4BDFA184758961B0B5716AE0 /* ProjectIssuesTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectIssuesTab.swift; sourceTree = "<group>"; };
+		4DF600A3396AF546394C31D4 /* ProjectDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectDetailView.swift; sourceTree = "<group>"; };
+		538A254CC32662661D1BCE7C /* MainAppTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainAppTabBar.swift; sourceTree = "<group>"; };
+		55450B4F4FAEE661A452980C /* IssueDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IssueDetailView.swift; sourceTree = "<group>"; };
+		5F75D1A3648E2F672A1314AC /* DefectCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefectCardView.swift; sourceTree = "<group>"; };
+		620994A06C1135F71A71C376 /* CaptureDefectSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureDefectSheet.swift; sourceTree = "<group>"; };
+		67BDA8F46EAB8ADA4DB05F0F /* TelemetryStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryStats.swift; sourceTree = "<group>"; };
+		766931A57448248C91C16281 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		7956A8371CB3C8F725563AD8 /* LiveAudioWaveformView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveAudioWaveformView.swift; sourceTree = "<group>"; };
+		82053133F3684A5C16470847 /* GlassModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassModifier.swift; sourceTree = "<group>"; };
+		83BF0750729523AD91072384 /* FirestoreSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirestoreSyncService.swift; sourceTree = "<group>"; };
+		8B73A311642128316F11DBC4 /* ProjectShareTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectShareTab.swift; sourceTree = "<group>"; };
+		8E844D515C9D523AA1C3FAC9 /* DefectItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefectItem.swift; sourceTree = "<group>"; };
+		9238697C01F6C66B022FD794 /* WalkthroughView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkthroughView.swift; sourceTree = "<group>"; };
+		92F4347896EA0A01FB8E4F55 /* GoogleService-Info.plist.example */ = {isa = PBXFileReference; path = "GoogleService-Info.plist.example"; sourceTree = "<group>"; };
+		9BB5B90DD53C6105A1CE8592 /* ProjectPreviewTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectPreviewTab.swift; sourceTree = "<group>"; };
+		C165726D225C893922027237 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
+		C1D5D95B179185713B5D9461 /* CanvasRadarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasRadarView.swift; sourceTree = "<group>"; };
+		C67B3160D8764E83B5AEE8CA /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		D94EDEB0C87A446CACF41393 /* ShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSheet.swift; sourceTree = "<group>"; };
+		DA32499866FC30D03E363DFE /* ShareSheetPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSheetPresenter.swift; sourceTree = "<group>"; };
+		DB8374AFFDB379B8AAA657CA /* CloudSyncView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSyncView.swift; sourceTree = "<group>"; };
+		DED247D9AF97E04BFAE07677 /* MasterReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MasterReportView.swift; sourceTree = "<group>"; };
+		E05BEA41441A57B3FAF1D70C /* ProjectsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectsListView.swift; sourceTree = "<group>"; };
+		E486AF93C8DFF9BA279145B5 /* SpeechRecognitionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRecognitionService.swift; sourceTree = "<group>"; };
+		E4D9137A7B900ADD021CEA32 /* ThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeManager.swift; sourceTree = "<group>"; };
+		EF44D47EF554C8480C047D8B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F3597142C8B67A4ADA1D3756 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		F5A20BFCCBAD650B9DBBCC26 /* FloatingNavbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingNavbar.swift; sourceTree = "<group>"; };
+		F63191238C677ADB5B89838B /* ProjectGeneralTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectGeneralTab.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		91D2E55ABE3C1A4C5765569C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4062F9683CF8B7416FA7C966 /* FirebaseAILogic in Frameworks */,
+				7DB03D8FAD7C4AD1EE122339 /* FirebaseAppCheck in Frameworks */,
+				CBC9DE90B80CD435D96908A2 /* FirebaseFirestore in Frameworks */,
+				3AD5C262994A1B9A4F33F49E /* FirebaseAuth in Frameworks */,
+				9D191B90F1097AB3A1AA92EB /* FirebaseCore in Frameworks */,
+				1F94228ECBE08403B2081050 /* FirebaseCrashlytics in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		06988C198749BD19A97A86E6 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				134AA0E995565BCDDF202E12 /* SiteFlowAIApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		309351C16FEC23945CE28210 /* SiteFlowAI */ = {
+			isa = PBXGroup;
+			children = (
+				3B96E73EE976F1542F506ED6 /* SiteFlowAI.entitlements */,
+				06988C198749BD19A97A86E6 /* App */,
+				69CFAB2A7527BE2EA739DA29 /* Models */,
+				D39F41784DDA87A183FFAA5A /* Resources */,
+				7BD62D4FBF735CCB2D0708F8 /* Services */,
+				73A8DE1EB28FBFFED48518FF /* Views */,
+			);
+			path = SiteFlowAI;
+			sourceTree = "<group>";
+		};
+		30E04A63065A768D29BCE0A0 /* Reports */ = {
+			isa = PBXGroup;
+			children = (
+				39D9EDF784CD01652920800E /* ExportDataHelper.swift */,
+				DED247D9AF97E04BFAE07677 /* MasterReportView.swift */,
+				3BC2F9FCD1239329F55A6F11 /* PDFExportHelper.swift */,
+			);
+			path = Reports;
+			sourceTree = "<group>";
+		};
+		39A1536F154E67658788BCD2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2C020A7956E4512AE7B55E9C /* SiteFlowAI.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		486D47CC3F0EFEC71BF0A741 /* ProjectDetail */ = {
+			isa = PBXGroup;
+			children = (
+				4DF600A3396AF546394C31D4 /* ProjectDetailView.swift */,
+				F63191238C677ADB5B89838B /* ProjectGeneralTab.swift */,
+				4BDFA184758961B0B5716AE0 /* ProjectIssuesTab.swift */,
+				9BB5B90DD53C6105A1CE8592 /* ProjectPreviewTab.swift */,
+				8B73A311642128316F11DBC4 /* ProjectShareTab.swift */,
+			);
+			path = ProjectDetail;
+			sourceTree = "<group>";
+		};
+		69CFAB2A7527BE2EA739DA29 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				8E844D515C9D523AA1C3FAC9 /* DefectItem.swift */,
+				1C0AD471DE3AA4D6CF5818A3 /* InspectionSession.swift */,
+				67BDA8F46EAB8ADA4DB05F0F /* TelemetryStats.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		73A8DE1EB28FBFFED48518FF /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				7F65AE23D9440B3DC41AD74E /* Cloud */,
+				E9A843621BE5939B724B13EF /* Common */,
+				9BCF4E36375BF4C576B2E1A3 /* Dashboard */,
+				B80C752AB4E8586FEEC4CCAF /* Onboarding */,
+				486D47CC3F0EFEC71BF0A741 /* ProjectDetail */,
+				30E04A63065A768D29BCE0A0 /* Reports */,
+				CCEEC054A2D8530A8A5E78C5 /* Settings */,
+				CC0EE1362E0920F5350C3C6B /* Walkthrough */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		76F862BDB0854CCB927B2BBB = {
+			isa = PBXGroup;
+			children = (
+				309351C16FEC23945CE28210 /* SiteFlowAI */,
+				39A1536F154E67658788BCD2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7BD62D4FBF735CCB2D0708F8 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				472DBA02C2E51312DAC1F5DB /* AppNavigationState.swift */,
+				83BF0750729523AD91072384 /* FirestoreSyncService.swift */,
+				4024A92077FA43362FA20863 /* HybridAIManager.swift */,
+				E486AF93C8DFF9BA279145B5 /* SpeechRecognitionService.swift */,
+				E4D9137A7B900ADD021CEA32 /* ThemeManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		7F65AE23D9440B3DC41AD74E /* Cloud */ = {
+			isa = PBXGroup;
+			children = (
+				DB8374AFFDB379B8AAA657CA /* CloudSyncView.swift */,
+			);
+			path = Cloud;
+			sourceTree = "<group>";
+		};
+		9BCF4E36375BF4C576B2E1A3 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				C67B3160D8764E83B5AEE8CA /* DashboardView.swift */,
+				E05BEA41441A57B3FAF1D70C /* ProjectsListView.swift */,
+				42BA738A5C3AA3336AE40379 /* TelemetryHUDView.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		B80C752AB4E8586FEEC4CCAF /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				F3597142C8B67A4ADA1D3756 /* OnboardingView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		CC0EE1362E0920F5350C3C6B /* Walkthrough */ = {
+			isa = PBXGroup;
+			children = (
+				620994A06C1135F71A71C376 /* CaptureDefectSheet.swift */,
+				5F75D1A3648E2F672A1314AC /* DefectCardView.swift */,
+				55450B4F4FAEE661A452980C /* IssueDetailView.swift */,
+				9238697C01F6C66B022FD794 /* WalkthroughView.swift */,
+			);
+			path = Walkthrough;
+			sourceTree = "<group>";
+		};
+		CCEEC054A2D8530A8A5E78C5 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				766931A57448248C91C16281 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		D39F41784DDA87A183FFAA5A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				EF44D47EF554C8480C047D8B /* Assets.xcassets */,
+				38DA2095CB39066DAD362F93 /* GoogleService-Info.plist */,
+				92F4347896EA0A01FB8E4F55 /* GoogleService-Info.plist.example */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		E9A843621BE5939B724B13EF /* Common */ = {
+			isa = PBXGroup;
+			children = (
+				48DD5E25C3B193EE03CDDE20 /* CanvasGaugeView.swift */,
+				C1D5D95B179185713B5D9461 /* CanvasRadarView.swift */,
+				F5A20BFCCBAD650B9DBBCC26 /* FloatingNavbar.swift */,
+				82053133F3684A5C16470847 /* GlassModifier.swift */,
+				C165726D225C893922027237 /* ImagePicker.swift */,
+				7956A8371CB3C8F725563AD8 /* LiveAudioWaveformView.swift */,
+				538A254CC32662661D1BCE7C /* MainAppTabBar.swift */,
+				04DDE3D518098548860BF5D7 /* PhotoAnnotationView.swift */,
+				D94EDEB0C87A446CACF41393 /* ShareSheet.swift */,
+				DA32499866FC30D03E363DFE /* ShareSheetPresenter.swift */,
+				18F657D7675EF9C78DABCF77 /* SignaturePadView.swift */,
+			);
+			path = Common;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5CE01F5E2545C67868EB753A /* SiteFlowAI */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F0CB294D40D53E8FA0EC2003 /* Build configuration list for PBXNativeTarget "SiteFlowAI" */;
+			buildPhases = (
+				2576CE6B5AC73DB47499730A /* Sources */,
+				F55BCEFCDE8C82BD8B2620AE /* Resources */,
+				91D2E55ABE3C1A4C5765569C /* Frameworks */,
+				0536DBA343552ACD1F2DA7BB /* Upload dSYMs to Firebase Crashlytics */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SiteFlowAI;
+			packageProductDependencies = (
+				DD12D095AC5B2528287E9FAA /* FirebaseAILogic */,
+				9ABCC9D1617EC26D41AA6C88 /* FirebaseAppCheck */,
+				287BC92E2D8B088516778F04 /* FirebaseFirestore */,
+				9F28CE0E6915060F5F94F70F /* FirebaseAuth */,
+				7AF567864CCB8839C3F905B3 /* FirebaseCore */,
+				13F41263D8DFC597D721AD6A /* FirebaseCrashlytics */,
+			);
+			productName = SiteFlowAI;
+			productReference = 2C020A7956E4512AE7B55E9C /* SiteFlowAI.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2DA6D97B0FD3FB060B59C051 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					5CE01F5E2545C67868EB753A = {
+						DevelopmentTeam = 23NM5M66DR;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = B285DACA3CDDF161BF88CB3F /* Build configuration list for PBXProject "SiteFlowAI" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 76F862BDB0854CCB927B2BBB;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				5920564FD7A47DC21C3D1FA9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 39A1536F154E67658788BCD2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5CE01F5E2545C67868EB753A /* SiteFlowAI */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F55BCEFCDE8C82BD8B2620AE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3746DA5D679B348346829552 /* Assets.xcassets in Resources */,
+				73940C160E9948C480F16976 /* GoogleService-Info.plist in Resources */,
+				253A839635EDA1EAB49590DF /* GoogleService-Info.plist.example in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		0536DBA343552ACD1F2DA7BB /* Upload dSYMs to Firebase Crashlytics */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}",
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${PRODUCT_NAME}",
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/GoogleService-Info.plist",
+				"$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)",
+			);
+			name = "Upload dSYMs to Firebase Crashlytics";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2576CE6B5AC73DB47499730A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D6CF4246A6F7608ECAE564E0 /* AppNavigationState.swift in Sources */,
+				CF3FE2D00A6D76F0D3902FA1 /* CanvasGaugeView.swift in Sources */,
+				EF03E70015AB9512E1BEEE9D /* CanvasRadarView.swift in Sources */,
+				FFB4D9784A0427365E216A34 /* CaptureDefectSheet.swift in Sources */,
+				617AA51C2391911A74EC3449 /* CloudSyncView.swift in Sources */,
+				81B583C2D8DCC0E49F8174EF /* DashboardView.swift in Sources */,
+				F86F329A6D92D7BF28EAF5F1 /* DefectCardView.swift in Sources */,
+				3954195B7F1839F200A415BD /* DefectItem.swift in Sources */,
+				FE4E1FD1FE7151848D112DF5 /* ExportDataHelper.swift in Sources */,
+				E90F42D3FFCA84C3B24FE5DD /* FirestoreSyncService.swift in Sources */,
+				A00FAEA3C4688008A8112C2D /* FloatingNavbar.swift in Sources */,
+				5521CEE68FB686FE7C24B3C5 /* GlassModifier.swift in Sources */,
+				81B32D445E47C25E301CD709 /* HybridAIManager.swift in Sources */,
+				F30FE274860E65BD548FDFC2 /* ImagePicker.swift in Sources */,
+				A591A3DE3B26F2E98C7E7216 /* InspectionSession.swift in Sources */,
+				F8529C1C7F4A6FBFD06AE6D7 /* IssueDetailView.swift in Sources */,
+				49038641C8AA0A23D60F9438 /* LiveAudioWaveformView.swift in Sources */,
+				78E14DC87A6C77AF682B69F2 /* MainAppTabBar.swift in Sources */,
+				1E87CAAEA1150CA92B019DC5 /* MasterReportView.swift in Sources */,
+				85A149E317616CA7AAA20B50 /* OnboardingView.swift in Sources */,
+				94424A59A96DB494D069E845 /* PDFExportHelper.swift in Sources */,
+				A04487F8B710E102BA080569 /* PhotoAnnotationView.swift in Sources */,
+				12E2384BF8CF9B320F62DFE8 /* ProjectDetailView.swift in Sources */,
+				F1A0DC3C65C404060B920C13 /* ProjectGeneralTab.swift in Sources */,
+				3376BE5666401834A891C0BA /* ProjectIssuesTab.swift in Sources */,
+				15C5E0706A9F93EDD24F7491 /* ProjectPreviewTab.swift in Sources */,
+				2A6F00D1A4E318597F21CEEB /* ProjectShareTab.swift in Sources */,
+				06B4FD64B5AA2C792211F434 /* ProjectsListView.swift in Sources */,
+				00AEDF247740C075273385F4 /* SettingsView.swift in Sources */,
+				BA139A48092F4C3344813F50 /* ShareSheet.swift in Sources */,
+				C454E4C58A0542EE0A3FDE72 /* ShareSheetPresenter.swift in Sources */,
+				447AC4E03FD6640C9CDED4E0 /* SignaturePadView.swift in Sources */,
+				E00BAF1711A204515417D24C /* SiteFlowAIApp.swift in Sources */,
+				B18C2891963787D281C2A736 /* SpeechRecognitionService.swift in Sources */,
+				E4ADF7C5FFE2AEA00B3A6A28 /* TelemetryHUDView.swift in Sources */,
+				889BB29B995E73FB2D7A8D1B /* TelemetryStats.swift in Sources */,
+				C4743BE2C24124365E7A4C56 /* ThemeManager.swift in Sources */,
+				14A10CC2837887119AA33061 /* WalkthroughView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		26C91004272709628BE46883 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = SiteFlowAI/SiteFlowAI.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 86;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 23NM5M66DR;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "SiteFlow AI";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "SiteFlow requires camera access to capture site defects and punch-list items.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "SiteFlow requires microphone access for hands-free voice defect dictation.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "SiteFlow uses on-device speech recognition to transcribe defect notes in dead zones.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.siteflowai.app;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		2C749E678535F9CD1B7F45AE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		2F62DC441672631440B519B3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = SiteFlowAI/SiteFlowAI.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 86;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 23NM5M66DR;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "SiteFlow AI";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "SiteFlow requires camera access to capture site defects and punch-list items.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "SiteFlow requires microphone access for hands-free voice defect dictation.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "SiteFlow uses on-device speech recognition to transcribe defect notes in dead zones.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.siteflowai.app;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F5F4C68F509B1752AB2A393E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B285DACA3CDDF161BF88CB3F /* Build configuration list for PBXProject "SiteFlowAI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2C749E678535F9CD1B7F45AE /* Debug */,
+				F5F4C68F509B1752AB2A393E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F0CB294D40D53E8FA0EC2003 /* Build configuration list for PBXNativeTarget "SiteFlowAI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2F62DC441672631440B519B3 /* Debug */,
+				26C91004272709628BE46883 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		5920564FD7A47DC21C3D1FA9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = exactVersion;
+				version = 13.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		13F41263D8DFC597D721AD6A /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5920564FD7A47DC21C3D1FA9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
+		};
+		287BC92E2D8B088516778F04 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5920564FD7A47DC21C3D1FA9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		7AF567864CCB8839C3F905B3 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5920564FD7A47DC21C3D1FA9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		9ABCC9D1617EC26D41AA6C88 /* FirebaseAppCheck */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5920564FD7A47DC21C3D1FA9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAppCheck;
+		};
+		9F28CE0E6915060F5F94F70F /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5920564FD7A47DC21C3D1FA9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		DD12D095AC5B2528287E9FAA /* FirebaseAILogic */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5920564FD7A47DC21C3D1FA9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAILogic;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 2DA6D97B0FD3FB060B59C051 /* Project object */;
+}
