@@ -1330,8 +1330,8 @@ public struct WalkthroughRecordingsView: View {
                 
                 // 2. Saved Recordings Header + Process All (or Minimal Empty Guide)
                 if session.walkthroughClips.isEmpty && !recorder.isRecording {
-                    VStack(spacing: 16) {
-                        HStack(spacing: 0) {
+                    VStack(spacing: 18) {
+                        HStack(alignment: .center, spacing: 4) {
                             walkVisualTile(
                                 step: "1",
                                 icon: "figure.walk",
@@ -1370,10 +1370,10 @@ public struct WalkthroughRecordingsView: View {
                             .multilineTextAlignment(.center)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    .padding(.vertical, 24)
-                    .padding(.horizontal, 16)
-                    .frame(maxWidth: .infinity)
-                    .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16))
+                    .padding(.top, 72)
+                    .padding(.bottom, 24)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .listRowInsets(EdgeInsets(top: 12, leading: 20, bottom: 12, trailing: 20))
                     .listRowSeparator(.hidden)
                     .listRowBackground(Color.clear)
                 } else if !session.walkthroughClips.isEmpty {
