@@ -70,101 +70,108 @@ public struct PhotoAnnotationView: View {
             ZStack {
                 Color(red: 0.05, green: 0.07, blue: 0.1).ignoresSafeArea()
                 
+                // Interactive Drawing Canvas (full-bleed behind floating glass bars)
+                GeometryReader { geo in
+                    ZStack {
+                        if let img = baseImage {
+                            Image(uiImage: img)
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                                .frame(maxWidth: geo.size.width, maxHeight: geo.size.height)
+                        } else {
+                            Color.gray.opacity(0.3)
+                        }
+                        
+                        // Annotation Layers
+                        Canvas { context, size in
+                            for element in elements {
+                                drawElement(element, in: &context)
+                            }
+                            if let current = currentElement {
+                                drawElement(current, in: &context)
+                            }
+                        }
+                        .gesture(
+                            DragGesture(minimumDistance: 0)
+                                .onChanged { value in
+                                    handleDragChanged(value: value)
+                                }
+                                .onEnded { value in
+                                    handleDragEnded(value: value)
+                                }
+                        )
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+                
                 VStack(spacing: 0) {
-                    // Top Canvas Header
+                    // Floating Native Glass Header
                     HStack {
                         Button(action: onCancel) {
                             Text("Cancel")
-                                .font(.system(size: 16, weight: .medium))
+                                .font(.system(size: 15, weight: .semibold))
                                 .foregroundColor(.white)
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 8)
+                                .nativeGlassRounded(cornerRadius: 20, isDark: true, interactive: true)
+                                .fixedSize(horizontal: true, vertical: false)
                         }
                         
                         Spacer()
                         
                         Text("Markup Photo")
-                            .font(.system(size: 16, weight: .bold))
+                            .font(.system(size: 15, weight: .bold))
                             .foregroundColor(.white)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 8)
+                            .nativeGlassRounded(cornerRadius: 20, isDark: true)
+                            .fixedSize(horizontal: true, vertical: false)
                         
                         Spacer()
                         
                         Button(action: saveAnnotatedImage) {
                             Text("Save")
-                                .font(.system(size: 16, weight: .bold))
+                                .font(.system(size: 15, weight: .bold))
                                 .foregroundColor(.white)
-                                .padding(.horizontal, 14)
-                                .padding(.vertical, 6)
-                                .background(Color.safetyAmber)
-                                .cornerRadius(8)
+                                .padding(.horizontal, 16)
+                                .padding(.vertical, 8)
+                                .nativeGlassTinted(color: Color.safetyAmber, cornerRadius: 20)
+                                .fixedSize(horizontal: true, vertical: false)
                         }
                     }
                     .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
-                    .background(Color(red: 0.08, green: 0.11, blue: 0.16))
+                    .padding(.top, 10)
                     
-                    // Interactive Drawing Canvas
-                    GeometryReader { geo in
-                        ZStack {
-                            if let img = baseImage {
-                                Image(uiImage: img)
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
-                                    .frame(maxWidth: geo.size.width, maxHeight: geo.size.height)
-                            } else {
-                                Color.gray.opacity(0.3)
-                            }
-                            
-                            // Annotation Layers
-                            Canvas { context, size in
-                                // Completed elements
-                                for element in elements {
-                                    drawElement(element, in: &context)
-                                }
-                                // Active element during drag
-                                if let current = currentElement {
-                                    drawElement(current, in: &context)
-                                }
-                            }
-                            .gesture(
-                                DragGesture(minimumDistance: 0)
-                                    .onChanged { value in
-                                        handleDragChanged(value: value)
-                                    }
-                                    .onEnded { value in
-                                        handleDragEnded(value: value)
-                                    }
-                            )
-                        }
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    }
+                    Spacer()
                     
-                    // Bottom Tool Palette
+                    // Floating Native Glass Tool Palette
                     VStack(spacing: 12) {
                         // Tool Switcher (Arrow, Box, Circle, Pen, Text)
-                        HStack(spacing: 12) {
+                        HStack(spacing: 6) {
                             ForEach(AnnotationTool.allCases) { tool in
                                 Button(action: {
                                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                                     selectedTool = tool
                                 }) {
-                                    HStack(spacing: 6) {
+                                    VStack(spacing: 4) {
                                         Image(systemName: tool.iconName)
-                                            .font(.system(size: 14, weight: .bold))
+                                            .font(.system(size: 16, weight: .semibold))
                                         Text(tool.rawValue)
-                                            .font(.system(size: 13, weight: .semibold))
+                                            .font(.system(size: 11, weight: .semibold))
+                                            .lineLimit(1)
+                                            .fixedSize(horizontal: true, vertical: false)
                                     }
-                                    .padding(.horizontal, 12)
+                                    .frame(maxWidth: .infinity)
                                     .padding(.vertical, 8)
-                                    .background(selectedTool == tool ? Color.safetyAmber : Color.white.opacity(0.12))
                                     .foregroundColor(.white)
-                                    .cornerRadius(8)
+                                    .modifier(ToolSelectionGlassModifier(isSelected: selectedTool == tool))
                                 }
                             }
                         }
                         
                         // Color Swatches & Undo Bar
-                        HStack(spacing: 16) {
-                            // Colors
-                            HStack(spacing: 10) {
+                        HStack(spacing: 12) {
+                            HStack(spacing: 11) {
                                 ForEach(0..<availableColors.count, id: \.self) { idx in
                                     let c = availableColors[idx]
                                     Circle()
@@ -172,7 +179,8 @@ public struct PhotoAnnotationView: View {
                                         .frame(width: 26, height: 26)
                                         .overlay(
                                             Circle()
-                                                .stroke(Color.white, lineWidth: selectedColor == c ? 2.5 : 0)
+                                                .stroke(Color.white, lineWidth: selectedColor == c ? 2.5 : 0.75)
+                                                .opacity(selectedColor == c ? 1 : 0.25)
                                         )
                                         .onTapGesture {
                                             UIImpactFeedbackGenerator(style: .light).impactOccurred()
@@ -183,7 +191,6 @@ public struct PhotoAnnotationView: View {
                             
                             Spacer()
                             
-                            // Undo Action
                             Button(action: {
                                 if !elements.isEmpty {
                                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
@@ -191,15 +198,13 @@ public struct PhotoAnnotationView: View {
                                 }
                             }) {
                                 Image(systemName: "arrow.uturn.backward")
-                                    .font(.system(size: 16, weight: .semibold))
-                                    .foregroundColor(elements.isEmpty ? .gray : .white)
-                                    .padding(8)
-                                    .background(Color.white.opacity(0.12))
-                                    .clipShape(Circle())
+                                    .font(.system(size: 15, weight: .semibold))
+                                    .foregroundColor(elements.isEmpty ? .gray.opacity(0.6) : .white)
+                                    .frame(width: 36, height: 36)
+                                    .nativeGlassCircle(isDark: true)
                             }
                             .disabled(elements.isEmpty)
                             
-                            // Clear All Action
                             Button(action: {
                                 if !elements.isEmpty {
                                     UIImpactFeedbackGenerator(style: .medium).impactOccurred()
@@ -207,18 +212,18 @@ public struct PhotoAnnotationView: View {
                                 }
                             }) {
                                 Image(systemName: "trash")
-                                    .font(.system(size: 16, weight: .semibold))
-                                    .foregroundColor(elements.isEmpty ? .gray : .white)
-                                    .padding(8)
-                                    .background(Color.white.opacity(0.12))
-                                    .clipShape(Circle())
+                                    .font(.system(size: 15, weight: .semibold))
+                                    .foregroundColor(elements.isEmpty ? .gray.opacity(0.6) : .white)
+                                    .frame(width: 36, height: 36)
+                                    .nativeGlassCircle(isDark: true)
                             }
                             .disabled(elements.isEmpty)
                         }
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 14)
-                    .background(Color(red: 0.08, green: 0.11, blue: 0.16))
+                    .padding(12)
+                    .nativeGlassRounded(cornerRadius: 22, isDark: true)
+                    .padding(.horizontal, 12)
+                    .padding(.bottom, 10)
                 }
             }
             .navigationBarHidden(true)
@@ -445,6 +450,20 @@ public struct PhotoAnnotationView: View {
             onSave(compressedData)
         } else {
             onCancel()
+        }
+    }
+}
+
+private struct ToolSelectionGlassModifier: ViewModifier {
+    let isSelected: Bool
+    
+    func body(content: Content) -> some View {
+        if isSelected {
+            content.nativeGlassTinted(color: Color.safetyAmber, cornerRadius: 12)
+        } else {
+            content
+                .background(Color.white.opacity(0.06))
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
     }
 }

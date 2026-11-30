@@ -345,7 +345,7 @@ public struct ProjectIssuesTab: View {
                     Text(defect.title)
                         .font(.system(size: 15, weight: .bold))
                         .foregroundColor(Color.adaptiveTextPrimary(isDark: isDark))
-                        .lineLimit(1)
+                        .fixedSize(horizontal: false, vertical: true)
                     
                     HStack(spacing: 6) {
                         Text(defect.assignee.isEmpty ? "Unassigned" : defect.assignee)
@@ -365,7 +365,7 @@ public struct ProjectIssuesTab: View {
                     }
                 }
                 
-                Spacer()
+                Spacer(minLength: 8)
                 
                 // Priority Pill
                 Text(defect.severity.rawValue)
@@ -375,6 +375,7 @@ public struct ProjectIssuesTab: View {
                     .background(defect.severity.color)
                     .foregroundColor(.white)
                     .clipShape(Capsule())
+                    .fixedSize(horizontal: true, vertical: false)
                 
                 // Chevron
                 Image(systemName: "chevron.right")
@@ -1043,15 +1044,23 @@ public enum WalkthroughClipProcessor {
                 createdDefects.append(item)
             }
             
+            guard let targetIdx = session.wrappedValue.walkthroughClips.firstIndex(where: { $0.id == clip.id }) else { return }
+            if createdDefects.isEmpty {
+                session.wrappedValue.walkthroughClips[targetIdx].status = .failed
+                session.wrappedValue.walkthroughClips[targetIdx].errorMessage = "No issues detected in this recording. Try speaking closer to the mic or re-recording."
+                return
+            }
+            
             for d in createdDefects.reversed() {
                 session.wrappedValue.defects.insert(d, at: 0)
             }
-            session.wrappedValue.walkthroughClips[index].title = result.clipTitle
-            session.wrappedValue.walkthroughClips[index].status = .processed
-            session.wrappedValue.walkthroughClips[index].generatedIssueCount = createdDefects.count
+            session.wrappedValue.walkthroughClips[targetIdx].title = result.clipTitle
+            session.wrappedValue.walkthroughClips[targetIdx].status = .processed
+            session.wrappedValue.walkthroughClips[targetIdx].generatedIssueCount = createdDefects.count
         } else {
-            session.wrappedValue.walkthroughClips[index].status = aiManager.isNetworkAvailable ? .failed : .pendingSync
-            session.wrappedValue.walkthroughClips[index].errorMessage = aiManager.lastWalkthroughError ?? "Could not process right now."
+            guard let targetIdx = session.wrappedValue.walkthroughClips.firstIndex(where: { $0.id == clip.id }) else { return }
+            session.wrappedValue.walkthroughClips[targetIdx].status = aiManager.isNetworkAvailable ? .failed : .pendingSync
+            session.wrappedValue.walkthroughClips[targetIdx].errorMessage = aiManager.lastWalkthroughError ?? "Could not process right now."
         }
     }
     
@@ -1280,6 +1289,14 @@ public struct WalkthroughRecordingsView: View {
                         }
                         .buttonStyle(.plain)
                         
+                        if let recErr = recorder.errorMessage, !recErr.isEmpty {
+                            Text(recErr)
+                                .font(.system(size: 12, weight: .medium))
+                                .foregroundColor(Color.statusRed)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        
                         if !session.walkthroughClips.isEmpty {
                             HStack(spacing: 6) {
                                 walkStepCue(icon: "mic.fill", text: "Walk & speak", isDark: isDark)
@@ -1311,10 +1328,9 @@ public struct WalkthroughRecordingsView: View {
                 .listRowSeparator(.hidden)
                 .listRowBackground(Color.clear)
                 
-                // 2. Saved Recordings Header + Process All (or Visual Guide)
+                // 2. Saved Recordings Header + Process All (or Minimal Empty Guide)
                 if session.walkthroughClips.isEmpty && !recorder.isRecording {
-                    VStack(spacing: 20) {
-                        // Visual Storyboard Row
+                    VStack(spacing: 16) {
                         HStack(spacing: 0) {
                             walkVisualTile(
                                 step: "1",
@@ -1323,10 +1339,10 @@ public struct WalkthroughRecordingsView: View {
                                 label: "Walk & speak",
                                 isDark: isDark
                             )
-                            Image(systemName: "arrow.right")
-                                .font(.system(size: 13, weight: .bold))
-                                .foregroundColor(Color.safetyAmber.opacity(0.75))
-                                .padding(.bottom, 20)
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundColor(Color.adaptiveTextSecondary(isDark: isDark).opacity(0.45))
+                                .padding(.bottom, 22)
                             walkVisualTile(
                                 step: "2",
                                 icon: "camera.viewfinder",
@@ -1334,10 +1350,10 @@ public struct WalkthroughRecordingsView: View {
                                 label: "Snap photos",
                                 isDark: isDark
                             )
-                            Image(systemName: "arrow.right")
-                                .font(.system(size: 13, weight: .bold))
-                                .foregroundColor(Color.safetyAmber.opacity(0.75))
-                                .padding(.bottom, 20)
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundColor(Color.adaptiveTextSecondary(isDark: isDark).opacity(0.45))
+                                .padding(.bottom, 22)
                             walkVisualTile(
                                 step: "3",
                                 icon: "checklist.checked",
@@ -1348,34 +1364,16 @@ public struct WalkthroughRecordingsView: View {
                         }
                         .frame(maxWidth: .infinity)
                         
-                        Divider()
-                            .opacity(0.35)
-                        
-                        VStack(alignment: .leading, spacing: 12) {
-                            walkGuideRow(
-                                icon: "mic.fill",
-                                title: "Talk room to room",
-                                detail: "Keep recording while you inspect—no need to stop between issues.",
-                                isDark: isDark
-                            )
-                            walkGuideRow(
-                                icon: "camera.fill",
-                                title: "Auto-matched photos",
-                                detail: "Each photo links to the issue you're describing right then.",
-                                isDark: isDark
-                            )
-                            walkGuideRow(
-                                icon: "checkmark.circle.fill",
-                                title: "Issues created for you",
-                                detail: "Hit Stop when you're done and review them in your list.",
-                                isDark: isDark
-                            )
-                        }
+                        Text("Speak room to room. Photos auto-match to each issue.")
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundColor(Color.adaptiveTextSecondary(isDark: isDark))
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
-                    .padding(18)
+                    .padding(.vertical, 24)
+                    .padding(.horizontal, 16)
                     .frame(maxWidth: .infinity)
-                    .nativeGlassRounded(cornerRadius: 16, isDark: isDark)
-                    .listRowInsets(EdgeInsets(top: 10, leading: 16, bottom: 12, trailing: 16))
+                    .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16))
                     .listRowSeparator(.hidden)
                     .listRowBackground(Color.clear)
                 } else if !session.walkthroughClips.isEmpty {
@@ -1473,26 +1471,17 @@ public struct WalkthroughRecordingsView: View {
     @ViewBuilder
     private func walkVisualTile(step: String, icon: String, badgeIcon: String, label: String, isDark: Bool) -> some View {
         VStack(spacing: 8) {
-            ZStack(alignment: .topTrailing) {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(Color.safetyAmber.opacity(isDark ? 0.16 : 0.11))
-                    .frame(width: 58, height: 58)
-                    .overlay(
-                        Image(systemName: icon)
-                            .font(.system(size: 24, weight: .semibold))
-                            .foregroundColor(Color.safetyAmber)
-                    )
-                
-                Image(systemName: badgeIcon)
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundColor(.white)
-                    .frame(width: 20, height: 20)
-                    .background(Circle().fill(Color.primaryNavy))
-                    .offset(x: 5, y: -5)
-            }
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(Color.safetyAmber.opacity(isDark ? 0.14 : 0.10))
+                .frame(width: 52, height: 52)
+                .overlay(
+                    Image(systemName: icon)
+                        .font(.system(size: 22, weight: .semibold))
+                        .foregroundColor(Color.safetyAmber)
+                )
             
             Text(label)
-                .font(.system(size: 12, weight: .bold))
+                .font(.system(size: 12, weight: .semibold))
                 .foregroundColor(Color.adaptiveTextPrimary(isDark: isDark))
                 .lineLimit(1)
                 .minimumScaleFactor(0.85)
@@ -1541,71 +1530,101 @@ public struct WalkthroughRecordingsView: View {
     
     @ViewBuilder
     private func clipRow(clip: AudioWalkthroughClip, index: Int, isDark: Bool) -> some View {
-        HStack(spacing: 12) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 10)
-                    .fill(statusColor(clip.status).opacity(0.14))
-                    .frame(width: 44, height: 44)
-                Image(systemName: clip.status == .processed ? "checkmark.circle.fill" : "waveform")
-                    .font(.system(size: 18, weight: .semibold))
-                    .foregroundColor(statusColor(clip.status))
-            }
-            
-            VStack(alignment: .leading, spacing: 4) {
-                Text(clip.title)
-                    .font(.system(size: 15, weight: .bold))
-                    .foregroundColor(Color.adaptiveTextPrimary(isDark: isDark))
-                    .lineLimit(1)
-                
-                HStack(spacing: 6) {
-                    Text(formatTime(clip.durationSeconds))
-                    Text("•")
-                    Text("\(clip.photos.count) \(clip.photos.count == 1 ? "photo" : "photos")")
-                    if clip.generatedIssueCount > 0 {
-                        Text("•")
-                        Text("\(clip.generatedIssueCount) issues")
-                            .foregroundColor(Color.statusGreen)
-                    }
-                }
-                .font(.system(size: 12))
-                .foregroundColor(Color.adaptiveTextSecondary(isDark: isDark))
-                
-                if clip.status == .failed, let err = clip.errorMessage, !err.isEmpty {
-                    Text(err)
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundColor(Color.statusRed)
-                        .fixedSize(horizontal: false, vertical: true)
-                } else if clip.status == .pendingSync {
-                    Text("Queued offline — will auto-process when online")
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundColor(Color.safetyAmber)
-                        .lineLimit(1)
-                }
-            }
-            
-            Spacer()
-            
-            if clip.status == .processing {
-                ProgressView().tint(Color.safetyAmber)
-            } else if clip.status != .processed {
-                Button(action: {
-                    Task {
-                        await WalkthroughClipProcessor.processClip(at: index, in: $session)
-                    }
-                }) {
-                    Text(clip.status == .pendingSync ? "Queued" : "Process")
-                        .font(.system(size: 12, weight: .bold))
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                        .background(statusColor(clip.status).opacity(0.16))
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .center, spacing: 12) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 10)
+                        .fill(statusColor(clip.status).opacity(0.14))
+                        .frame(width: 44, height: 44)
+                    Image(systemName: clip.status == .processed ? "checkmark.circle.fill" : "waveform")
+                        .font(.system(size: 18, weight: .semibold))
                         .foregroundColor(statusColor(clip.status))
-                        .cornerRadius(8)
                 }
-                .buttonStyle(.plain)
-            } else {
-                Text("Done")
-                    .font(.system(size: 11.5, weight: .bold))
-                    .foregroundColor(Color.statusGreen)
+                
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(clip.title)
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundColor(Color.adaptiveTextPrimary(isDark: isDark))
+                        .fixedSize(horizontal: false, vertical: true)
+                    
+                    HStack(spacing: 6) {
+                        Text(formatTime(clip.durationSeconds))
+                        Text("•")
+                        Text("\(clip.photos.count) \(clip.photos.count == 1 ? "photo" : "photos")")
+                        if clip.generatedIssueCount > 0 {
+                            Text("•")
+                            Text("\(clip.generatedIssueCount) issues")
+                                .foregroundColor(Color.statusGreen)
+                        }
+                    }
+                    .font(.system(size: 12))
+                    .foregroundColor(Color.adaptiveTextSecondary(isDark: isDark))
+                    
+                    if clip.status == .failed, let err = clip.errorMessage, !err.isEmpty {
+                        Text(err)
+                            .font(.system(size: 11, weight: .medium))
+                            .foregroundColor(Color.statusRed)
+                            .fixedSize(horizontal: false, vertical: true)
+                    } else if clip.status == .pendingSync {
+                        Text("Queued offline — will auto-process when online")
+                            .font(.system(size: 11, weight: .medium))
+                            .foregroundColor(Color.safetyAmber)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                
+                Spacer(minLength: 8)
+                
+                if clip.status == .processing {
+                    ProgressView().tint(Color.safetyAmber)
+                } else if clip.status != .processed {
+                    Button(action: {
+                        Task {
+                            await WalkthroughClipProcessor.processClip(at: index, in: $session)
+                        }
+                    }) {
+                        Text(clip.status == .pendingSync ? "Queued" : "Process")
+                            .font(.system(size: 12, weight: .bold))
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 6)
+                            .background(statusColor(clip.status).opacity(0.16))
+                            .foregroundColor(statusColor(clip.status))
+                            .cornerRadius(8)
+                    }
+                    .buttonStyle(.plain)
+                    .fixedSize(horizontal: true, vertical: false)
+                } else {
+                    Text("Done")
+                        .font(.system(size: 11.5, weight: .bold))
+                        .foregroundColor(Color.statusGreen)
+                        .fixedSize(horizontal: true, vertical: false)
+                }
+            }
+            
+            if !clip.photos.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(clip.photos) { photo in
+                            if let uiImg = UIImage(data: photo.imageData) {
+                                ZStack(alignment: .bottomLeading) {
+                                    Image(uiImage: uiImg)
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fill)
+                                        .frame(width: 56, height: 56)
+                                        .clipShape(RoundedRectangle(cornerRadius: 8))
+                                    Text(formatTime(photo.timestampSeconds))
+                                        .font(.system(size: 9, weight: .bold, design: .monospaced))
+                                        .foregroundColor(.white)
+                                        .padding(.horizontal, 4)
+                                        .padding(.vertical, 2)
+                                        .background(Color.black.opacity(0.75))
+                                        .cornerRadius(4)
+                                        .padding(3)
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
         .padding(12)

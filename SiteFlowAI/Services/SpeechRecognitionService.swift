@@ -265,6 +265,28 @@ public class WalkthroughAudioRecorder: NSObject, ObservableObject, AVAudioRecord
         silentSecondsAccumulated = 0
         
         let session = AVAudioSession.sharedInstance()
+        switch session.recordPermission {
+        case .granted:
+            beginAudioRecorderSession(session)
+        case .denied:
+            errorMessage = "Microphone access is required. Enable it in Settings."
+        case .undetermined:
+            session.requestRecordPermission { [weak self] granted in
+                Task { @MainActor in
+                    guard let self else { return }
+                    if granted {
+                        self.beginAudioRecorderSession(session)
+                    } else {
+                        self.errorMessage = "Microphone access is required to record walkthroughs."
+                    }
+                }
+            }
+        @unknown default:
+            beginAudioRecorderSession(session)
+        }
+    }
+    
+    private func beginAudioRecorderSession(_ session: AVAudioSession) {
         do {
             try session.setCategory(.playAndRecord, mode: .voiceChat, options: [.defaultToSpeaker, .allowBluetooth])
             try session.setActive(true)
