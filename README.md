@@ -4,7 +4,7 @@
 > **The Voice-First, Offline Site Audit & Punch List Copilot**  
 > *Built for the [#BuildHybridAI 2026](https://firebasehybridaihackathon.devpost.com/) Hackathon.*
 
-[![Platform](https://img.shields.io/badge/Platform-iOS%2017%2B-blue.svg)](https://developer.apple.com/ios/)
+[![Platform](https://img.shields.io/badge/Platform-iOS%2018%2B-blue.svg)](https://developer.apple.com/ios/)
 [![Swift](https://img.shields.io/badge/Swift-6.0-orange.svg)](https://swift.org)
 [![Firebase](https://img.shields.io/badge/Firebase-AI%20Logic%20Hybrid%20SDK-yellow.svg)](https://firebase.google.com)
 
@@ -64,20 +64,24 @@ SiteFlow leverages the **Firebase AI Logic Hybrid Inference SDK** to combine loc
 ## 🚀 Getting Started
 
 ### Prerequisites
-- macOS 14+ with **Xcode 16+**
-- iOS 17.0+ Simulator or Device
-- `xcodegen` (`brew install xcodegen`)
+- macOS 15+ with **Xcode 16.3+**
+- iOS 18.0+ Simulator or Device (iOS 26+ Apple Intelligence device for on-device `FoundationModels`)
+- A Firebase project with **Firebase AI Logic** enabled (and **App Check** configured)
+- *(Optional)* `xcodegen` (`brew install xcodegen`) if regenerating the `.xcodeproj`
 
 ### Build & Run
-1. Generate the Xcode project:
+1. Clone the repository:
    ```bash
-   xcodegen generate
+   git clone https://github.com/labuilds/SiteFlowAI-BuildHybridAI.git
+   cd SiteFlowAI-BuildHybridAI
    ```
-2. Open `SiteFlow.xcodeproj` in Xcode:
+2. Add your Firebase config:
+   - Download `GoogleService-Info.plist` from your Firebase Console (or copy `SiteFlowAI/Resources/GoogleService-Info.plist.example` to `SiteFlowAI/Resources/GoogleService-Info.plist` and fill in your Firebase project keys).
+3. Open `SiteFlowAI.xcodeproj` in Xcode:
    ```bash
-   open SiteFlow.xcodeproj
+   open SiteFlowAI.xcodeproj
    ```
-3. Select your target simulator (e.g., **iPhone 16 Pro**) and press **Cmd + R** to run.
+4. Select your target iPhone/Simulator and press **Cmd + R** to run. *(Debug builds automatically use `AppCheckDebugProvider`; check Xcode console for your debug token if App Check is enforced in your Firebase project.)*
 
 ---
 
